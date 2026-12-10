@@ -150,6 +150,8 @@ class FunctionStackframe:
         stackslot_offsets = sorted(list(self.stackslots.keys()))
         if offset in stackslot_offsets:
             index = stackslot_offsets.index(offset)
+            if index + 1 == len(stackslot_offsets):
+                return 0
             return stackslot_offsets[index + 1] - offset
         else:
             return None
